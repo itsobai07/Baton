@@ -8,7 +8,7 @@
 
 Works with **Claude Code · Codex · Kimi Code · Gemini CLI · Cursor**
 
-<!-- Demo GIF goes here: hit a limit in one agent, open another, it already knows the task. -->
+<p align="center"><img src="docs/assets/demo.gif" alt="One agent hits its usage limit. Its note lists the goal, what is done and the next step. Another agent opens the project, already knows the task and finishes it." width="100%"></p>
 
 You are deep in a task in Claude Code and hit a usage limit. You open Codex or Kimi Code, and it knows nothing: not the goal, not what is done, not the three approaches you already ruled out.
 
