@@ -24,6 +24,8 @@ A handoff belongs to one project folder, and the briefing's first line names it.
 
 If the briefing includes a **Repository state** section marked `STALE`, the last session was cut off before it updated the handoff. Read the listed files, trust the code where it disagrees with `HANDOFF.md`, and bring `HANDOFF.md` up to date before starting new work.
 
+If it includes a **Cut off mid-task** section, that is the user's last request, and the session working on it ended before it was finished. Find out from the listed changes how far it got, tell the user in one sentence, and continue from there.
+
 ## While working
 
 Update `HANDOFF.md` in the same turn as any code change. The session can end without warning at a usage limit, so the file must be right at the end of every turn, not just the last one.
@@ -41,6 +43,14 @@ These commands use the same script as `init` and run from the repository.
 - The user asks which handoffs exist, or which project a handoff is for: run `node scripts/handoff.js list` and report what it prints.
 - The user asks for the handoff status, or whether it is safe to switch: run `node scripts/handoff.js status` and report what it prints.
 - The user wants to continue in a chat app that cannot read the repository (ChatGPT, Claude.ai): bring `HANDOFF.md` up to date, run `node scripts/handoff.js export`, and give them the output in one code block to paste.
+
+## Telling a client
+
+The user wants to update someone who does not read code (a client, a boss, a friend):
+
+1. Bring `HANDOFF.md` up to date, then run `node scripts/handoff.js tell`. The first time, it creates `.agents/handoff/people.md`.
+2. Fill that file in from `HANDOFF.md`, headings included, in the language the reader speaks. Say what they will notice, not how it was made. Promise nothing the handoff does not say is done. Under the last heading, list only what the user really needs from them.
+3. Run `tell` again and reword whatever it refuses. Give the user its output in one code block to paste. Do not send it yourself.
 
 ## Finishing
 

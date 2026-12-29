@@ -1,6 +1,6 @@
 {
   "name": "baton",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Hand a coding task from one AI agent to another without re-explaining it.",
   "author": { "name": "baton maintainers", "url": "https://github.com/itsobai07/Baton" },
   "homepage": "https://github.com/itsobai07/Baton",
@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "baton",
     "shortDescription": "Hand a task to another AI agent",
-    "longDescription": "Keeps the state of a coding task in plain files in your repository and briefs whichever agent works next, so you can switch between Codex, Claude Code and others without re-explaining the task. The briefing is checked against git, so a session that was cut off mid-turn is reported as stale.",
+    "longDescription": "Keeps the state of a coding task in plain files in your repository and briefs whichever agent works next, so you can switch between Codex, Claude Code and others without re-explaining the task. The briefing is checked against git, so a session that was cut off mid-turn is reported as stale, together with the request it was working on.",
     "developerName": "baton maintainers",
     "category": "Developer Tools",
     "capabilities": ["Read", "Write"],
@@ -20,7 +20,8 @@
     "defaultPrompt": [
       "start a handoff for this task.",
       "resume from the handoff.",
-      "show the handoff status."
+      "show the handoff status.",
+      "tell the client where we are."
     ],
     "brandColor": "#CFA960"
   }

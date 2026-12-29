@@ -9,14 +9,16 @@ In a Claude Code session:
 /plugin install baton@baton
 ```
 
-This installs the skill and both hooks. Node.js must be on your PATH.
+This installs the skill and the hooks. Node.js must be on your PATH.
 
 ## Use
 
 - Start a handoff: `/baton:handoff`, or say "start a handoff".
 - From then on, in that repository:
   - every new, resumed or compacted session is shown `HANDOFF.md` and `claude.md`;
-  - if a turn changes code without updating `HANDOFF.md`, Claude is sent back once to update it.
+  - your last request is remembered until it is finished, so a usage limit does not lose it;
+  - if a turn changes code without updating `HANDOFF.md`, Claude is sent back once to update it;
+  - a turn longer than ten minutes gets one quiet reminder to note what is done.
 
 ## Good to know
 

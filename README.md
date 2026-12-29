@@ -36,7 +36,7 @@ baton keeps that state in plain files in your repository, current at the end of 
 codex plugin marketplace add itsobai07/baton
 ```
 
-Then install baton from **Plugins** and trust its two hooks. The [Codex guide](docs/codex.md) has the app steps.
+Then install baton from **Plugins** and trust its hooks. The [Codex guide](docs/codex.md) has the app steps.
 
 **Gemini CLI, Cursor**
 
@@ -73,11 +73,25 @@ Say **"handoff status"**. The agent reports how old the handoff is and lists eve
 
 A handoff belongs to the folder it was started in, and every briefing names that project in its first line. Working on several projects? Say **"list the handoffs"** to see each one with its folder and age, then open the right folder. baton keeps the list in one file, `~/.baton`.
 
+### Tell a client
+
+Say **"tell the client where we are"**. The agent writes a short message in the reader's language: what is done, what comes next, what you need from them. Before it prints, baton checks the message and refuses file names, commands, commit numbers, technical words and links that only open on your computer. What comes out is ready to paste into WhatsApp or an email.
+
+```
+*Done*
+
+- Customers can now save their basket and come back to it.
+
+*I need from you*
+
+- Photos of the three new products.
+```
+
 ### Any chat app
 
 A chat app such as ChatGPT or Claude.ai cannot read your repository or run hooks. Say **"export the handoff"** and the agent prints the task state as one prompt. Paste it into the chat app and carry on there.
 
-All three also run without an agent, from the repository:
+These also run without an agent, from the repository:
 
 ```bash
 npx github:itsobai07/baton status
@@ -91,6 +105,10 @@ npx github:itsobai07/baton list
 npx github:itsobai07/baton export
 ```
 
+```bash
+npx github:itsobai07/baton tell
+```
+
 ## How it works
 
 ```
@@ -101,12 +119,17 @@ npx github:itsobai07/baton export
   kimi.md      what differs for Kimi Code
   gemini.md    what differs for Gemini CLI
   cursor.md    what differs for Cursor
+  people.md    the message for a client, only once you ask for one
 ```
 
 - A **skill** teaches the agent the format and to update `HANDOFF.md` in the same turn as any code change.
 - A **session-start hook** shows the incoming agent `HANDOFF.md` plus its own file, and nothing from the other agents' files.
-- The same hook adds **facts it collects from git itself**: the branch, the last commits, and every change newer than the handoff. If a limit killed the last session mid-turn, the next agent is told the handoff is stale and exactly which files to check, instead of trusting it.
-- A **stop hook** notices when code changed but the handoff did not, and sends the agent back once to update it. That is what keeps the file usable when a limit cuts the session off.
+- The same hook adds **facts it collects from git itself**: the branch, the last commits, every change newer than the handoff, and any file the handoff names that is not there. If a limit killed the last session mid-turn, the next agent is told the handoff is stale and exactly which files to check, instead of trusting it.
+- A **prompt hook** remembers your last request until it is finished. If a limit cuts the session off halfway, the next agent is shown that request in your own words, with the reason, together with the changes made since.
+- A **stop hook** notices when code changed but the handoff did not, and sends the agent back once, naming the files. It lets a few changed lines wait until they add up, and it also asks when Goal or Next step was left blank.
+- In a **long turn**, a reminder after ten minutes asks for one line in the handoff without stopping the work.
+
+What baton remembers between these moments, including your last request, is kept in `.git/baton.json`. Git never commits or pushes that file.
 
 It is opt-in per repository: nothing happens until you start a handoff there. The whole thing is one dependency-free Node script and a few Markdown files.
 
@@ -114,8 +137,10 @@ It is opt-in per repository: nothing happens until you start a handoff there. Th
 
 - Hooks sometimes do not fire, and they fail open by design, so the stop check is a strong reminder, not a guarantee.
 - The handoff is only as good as what the agent writes. Read it before you switch.
-- The stop check and the staleness report compare file times and the last commit. They do not notice a change that only deleted a file, and they need a git repository.
-- The automated suite runs on Windows, macOS and Linux, and the session-start hook has been run in a live Claude Code session. The hook formats follow each vendor's documentation as of November 2026; the Codex plugin and Kimi Code registrations have not been run inside those agents.
+- The stop check and the staleness report compare file times and the last commit, and they need a git repository.
+- Only Claude Code and Kimi Code tell a hook why a turn failed. In Codex a cut-off request is still handed over, without the reason.
+- The word check for clients catches English technical terms, file names and commands. It can not judge whether the message is clear, so read it before you send it.
+- The automated suite runs on Windows, macOS and Linux, and the session-start, prompt and failed-turn hooks have been run in a live Claude Code session. The hook formats follow each vendor's documentation as of December 2026; the Codex plugin and Kimi Code registrations have not been run inside those agents.
 
 ## Contributing
 
