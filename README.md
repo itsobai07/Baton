@@ -1,5 +1,7 @@
 # baton
 
+![A relay race. A small robot with one bar of battery left hands over a baton. A note hangs from it: find the bug is ticked, fix it is not. The next robot reads it, runs on and crosses the finish line, while the first one recharges.](docs/assets/baton.webp)
+
 **Hand a coding task from one AI agent to another without re-explaining it.**
 
 [![tests](https://github.com/itsobai07/Baton/actions/workflows/test.yml/badge.svg)](https://github.com/itsobai07/Baton/actions/workflows/test.yml)
@@ -8,11 +10,13 @@
 
 Works with **Claude Code · Codex · Kimi Code · Gemini CLI · Cursor**
 
-<p align="center"><img src="docs/assets/demo.gif" alt="One agent hits its usage limit. Its note lists the goal, what is done and the next step. Another agent opens the project, already knows the task and finishes it." width="100%"></p>
-
 You are deep in a task in Claude Code and hit a usage limit. You open Codex or Kimi Code, and it knows nothing: not the goal, not what is done, not the three approaches you already ruled out.
 
 baton keeps that state in plain files in your repository, current at the end of every turn, and gives it to whichever agent works next.
+
+This is a real run:
+
+<p align="center"><img src="docs/assets/demo.gif" alt="One agent hits its usage limit. Its note lists the goal, what is done and the next step. Another agent opens the project, already knows the task and finishes it." width="100%"></p>
 
 ## Install
 
